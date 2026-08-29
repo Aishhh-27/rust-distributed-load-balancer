@@ -1,0 +1,63 @@
+services:
+  load-balancer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rust-distributed-lb
+    ports:
+      - "7000:7000"
+      - "9091:9091"
+    depends_on:
+      - backend-a
+      - backend-b
+      - backend-c
+    networks:
+      - lb-network
+    restart: unless-stopped
+
+  backend-a:
+    build:
+      context: ./backends/test-server
+      dockerfile: Dockerfile
+    container_name: rust-backend-a
+    environment:
+      PORT: "8001"
+      BACKEND_NAME: "backend-a"
+      DELAY_MS: "0"
+    expose:
+      - "8001"
+    networks:
+      - lb-network
+    restart: unless-stopped
+
+  backend-b:
+    build:
+      context: ./backends/test-server
+      dockerfile: Dockerfile
+    container_name: rust-backend-b
+    environment:
+      PORT: "8002"
+      BACKEND_NAME: "backend-b"
+      DELAY_MS: "0"
+    expose:
+      - "8002"
+    networks:
+      - lb-network
+    restart: unless-stopped
+
+  backend-c:
+    build:
+      context: ./backends/test-server
+      dockerfile: Dockerfile
+    container_name: rust-backend-c
+    environment:
+      PORT: "8003"
+      BACKEND_NAME: "backend-c"
+      DELAY_MS: "0"
+    networks:
+      - lb-network
+    restart: unless-stopped
+
+networks:
+  lb-network:
+    driver: bridge

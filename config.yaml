@@ -1,0 +1,15 @@
+listen_addr: "0.0.0.0:7000"
+
+strategy: "least_connections"
+
+health_check_interval_secs: 3
+
+backends:
+  - name: "backend-a"
+    address: "backend-a:8001"
+
+  - name: "backend-b"
+    address: "backend-b:8002"
+
+  - name: "backend-c"
+    address: "backend-c:8003"
