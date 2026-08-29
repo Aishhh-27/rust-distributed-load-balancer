@@ -180,6 +180,32 @@ cargo check
 
 to make sure the project compiles cleanly.
 
+## Performance
+
+I added a small TCP benchmark to get a baseline for the load balancer.
+
+The benchmark opens 1,000 connections with a concurrency of 50 against the local Docker setup.
+
+Latest run:
+
+```text
+Requests:        1000
+Concurrency:     50
+Total time:      0.558 s
+Requests/sec:    1791.86
+Average latency: 21.78 ms
+P95 latency:     43.58 ms
+```
+
+The benchmark can be run with:
+
+```bash
+python3 benchmarks/tcp_benchmark.py
+```
+
+These numbers are from my local machine, so they are mainly useful as a baseline rather than a general performance claim.
+
+
 ## Project structure
 
 ```text
