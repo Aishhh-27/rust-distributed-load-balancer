@@ -158,6 +158,7 @@ The project has tests for the main routing behavior:
 * round-robin selection
 * least-connections selection
 * skipping unhealthy backends
+* backend failure and recovery
 
 Run them with:
 
