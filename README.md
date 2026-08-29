@@ -169,7 +169,7 @@ cargo test
 Current test result:
 
 ```text
-3 passed; 0 failed
+4 passed; 0 failed
 ```
 
 I also use:
